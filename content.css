@@ -1,0 +1,16 @@
+hey-chrome-hud {
+  all: initial !important;
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
+.hey-momo-float{position:fixed;z-index:2147483646;pointer-events:none;font:22px/1 system-ui;animation:heyMomoFloat 1.8s ease-out forwards;filter:drop-shadow(0 4px 10px #0004)}
+@keyframes heyMomoFloat{0%{opacity:0;transform:translateY(0) scale(.7)}15%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.25)}}
+hey-chrome-hud.momo-laugh{animation:heyMomoGiggle .5s ease}
+@keyframes heyMomoGiggle{0%,100%{transform:translateX(-50%) rotate(0)}20%{transform:translateX(-50%) rotate(-4deg) translateY(-2px)}40%{transform:translateX(-50%) rotate(4deg)}60%{transform:translateX(-50%) rotate(-3deg)}80%{transform:translateX(-50%) rotate(3deg)}}
+.momo-room{position:fixed;inset:0;z-index:2147483645;pointer-events:none;background:radial-gradient(circle at 50% 120%,var(--momo-glow,#ff8dbb33),transparent 55%);opacity:0;animation:momoRoom 2.8s ease forwards}
+@keyframes momoRoom{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes momoBreath{0%{opacity:0;transform:translateX(-50%) scale(.7)}20%{opacity:1;transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.25)}75%{transform:translateX(-50%) scale(.8);opacity:.9}100%{opacity:0;transform:translateX(-50%) scale(.7)}}

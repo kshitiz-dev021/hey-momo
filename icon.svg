@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6f2"/>
+      <stop offset="0.55" stop-color="#f2dcff"/>
+      <stop offset="1" stop-color="#d9e8ff"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc2db"/>
+      <stop offset="1" stop-color="#f49ac4"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4ea8"/>
+      <stop offset="1" stop-color="#c78be8"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffe0ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)" stroke="#ffffff" stroke-width="10"/>
+  <circle cx="256" cy="252" r="186" fill="#ffffff" opacity="0.38"/>
+
+  <!-- Sparkles and hearts -->
+  <g fill="#ffffff" opacity="0.95">
+    <path d="M84 128 l8 20 20 8 -20 8 -8 20 -8 -20 -20 -8 20 -8z"/>
+    <path d="M426 116 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+    <path d="M430 366 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z"/>
+  </g>
+  <g fill="#ff9ec4" opacity="0.85">
+    <path d="M96 368 c-9 -12 -27 -6 -27 8 0 12 17 22 27 30 10 -8 27 -18 27 -30 0 -14 -18 -20 -27 -8z"/>
+    <path d="M414 276 c-6 -8 -18 -4 -18 5 0 8 11 15 18 20 7 -5 18 -12 18 -20 0 -9 -12 -13 -18 -5z"/>
+  </g>
+
+  <!-- Headphone band + cat ears -->
+  <path d="M124 272 C124 132 388 132 388 272" fill="none" stroke="#6b4a5a" stroke-width="30" stroke-linecap="round"/>
+  <path d="M124 272 C124 132 388 132 388 272" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round"/>
+  <path d="M150 156 L138 96 L204 132 Z" fill="#ffe3ef" stroke="#6b4a5a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M158 148 L152 114 L189 136 Z" fill="#ff9ec4"/>
+  <path d="M362 156 L374 96 L308 132 Z" fill="#ffe3ef" stroke="#6b4a5a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M354 148 L360 114 L323 136 Z" fill="#ff9ec4"/>
+
+  <!-- Back hair -->
+  <path d="M142 244 C142 148 196 126 256 126 C316 126 370 148 370 244 L382 372 C384 398 360 412 338 396 L326 378 L186 378 L174 396 C152 412 128 398 130 372 Z"
+        fill="url(#hair)" stroke="#6b4a5a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Shoulders / collar -->
+  <path d="M168 436 C182 392 216 374 256 374 C296 374 330 392 344 436 Z" fill="#ffffff" stroke="#6b4a5a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M226 380 L256 414 L286 380" fill="none" stroke="#ff8dbb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="422" r="12" fill="#ff8dbb" stroke="#6b4a5a" stroke-width="5"/>
+  <path d="M256 422 l-24 -14 l0 28 z M256 422 l24 -14 l0 28 z" fill="#ffb3d3" stroke="#6b4a5a" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Face -->
+  <ellipse cx="256" cy="274" rx="100" ry="96" fill="#fff4ea" stroke="#6b4a5a" stroke-width="7"/>
+
+  <!-- Side hair locks -->
+  <path d="M162 226 C150 274 152 326 174 356 C186 344 188 294 186 246 Z" fill="url(#hair)" stroke="#6b4a5a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M350 226 C362 274 360 326 338 356 C326 344 324 294 326 246 Z" fill="url(#hair)" stroke="#6b4a5a" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Bangs -->
+  <path d="M156 232 C158 162 198 134 256 134 C314 134 354 162 356 232
+           C336 220 326 200 318 182 C312 210 296 224 282 232
+           C282 208 274 194 262 184 C254 212 238 226 222 234
+           C218 212 210 196 198 186 C190 210 174 226 156 232 Z"
+        fill="url(#hair)" stroke="#6b4a5a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Star hairclip -->
+  <path d="M190 186 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#ffd66b" stroke="#6b4a5a" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Eyes -->
+  <g>
+    <ellipse cx="212" cy="278" rx="27" ry="34" fill="#ffffff" stroke="#6b4a5a" stroke-width="5"/>
+    <ellipse cx="212" cy="280" rx="22" ry="29" fill="url(#iris)"/>
+    <ellipse cx="212" cy="286" rx="13" ry="17" fill="#3c2350"/>
+    <circle cx="203" cy="268" r="9" fill="#ffffff"/>
+    <circle cx="221" cy="294" r="4" fill="#ffffff"/>
+    <path d="M183 264 Q212 238 240 264" fill="none" stroke="#6b4a5a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <ellipse cx="300" cy="278" rx="27" ry="34" fill="#ffffff" stroke="#6b4a5a" stroke-width="5"/>
+    <ellipse cx="300" cy="280" rx="22" ry="29" fill="url(#iris)"/>
+    <ellipse cx="300" cy="286" rx="13" ry="17" fill="#3c2350"/>
+    <circle cx="291" cy="268" r="9" fill="#ffffff"/>
+    <circle cx="309" cy="294" r="4" fill="#ffffff"/>
+    <path d="M272 264 Q300 238 329 264" fill="none" stroke="#6b4a5a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Blush + smile -->
+  <ellipse cx="178" cy="316" rx="17" ry="9" fill="#ff9ec4" opacity="0.6"/>
+  <ellipse cx="334" cy="316" rx="17" ry="9" fill="#ff9ec4" opacity="0.6"/>
+  <path d="M242 322 Q256 338 270 322" fill="none" stroke="#b05573" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="256" cy="308" r="3" fill="#e5a3b6"/>
+
+  <!-- Headphone earcups -->
+  <rect x="114" y="246" width="46" height="82" rx="22" fill="url(#cup)" stroke="#6b4a5a" stroke-width="7"/>
+  <rect x="352" y="246" width="46" height="82" rx="22" fill="url(#cup)" stroke="#6b4a5a" stroke-width="7"/>
+  <path d="M130 300 c-6 -8 -16 -4 -16 4 0 7 10 13 16 18 6 -5 16 -11 16 -18 0 -8 -10 -12 -16 -4z" fill="#ff9ec4"/>
+  <path d="M368 300 c-6 -8 -16 -4 -16 4 0 7 10 13 16 18 6 -5 16 -11 16 -18 0 -8 -10 -12 -16 -4z" fill="#ff9ec4"/>
+</svg>

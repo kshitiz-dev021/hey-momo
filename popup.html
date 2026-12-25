@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Momo</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+  <header>
+    <button id="orb" class="orb" title="Start or stop listening (Alt+Shift+K)" aria-label="Start or stop listening"><img src="icon48.png" alt="Momo"></button>
+    <div class="grow"><h1>MOMO</h1><p id="status">…</p></div>
+    <button id="themeBtn" class="icon" title="Switch light/dark theme" aria-pressed="false">🌙</button>
+    <button id="mute" class="icon" title="Mute microphone (Alt+Shift+J)" aria-pressed="false">🎙</button>
+    <button id="ttsMute" class="icon" title="Mute spoken replies" aria-pressed="false">🔊</button>
+  </header>
+  <div class="wave" id="wave" aria-hidden="true"></div>
+  <form id="cmdForm"><input type="text" id="cmd" placeholder="Type a command…" autocomplete="off" aria-label="Type a command"></form>
+  <section><small>HEARING</small><p id="live">—</p></section>
+  <section class="moodCard"><small>MOMO MOOD</small><div class="moodRow"><span id="moodFace" class="moodFace">(◕‿◕)</span><div><p id="moodText" class="moodText">Sweet &amp; close by</p><p id="moodSub" class="dim tiny">Talk to me… I’m listening.</p></div></div></section>
+  <section><small>MOMO DESK</small><p id="desk" class="dim">…</p></section>
+  <section><small>HISTORY</small><ul id="chat"><li class="dim">Nothing yet</li></ul></section>
+  <details>
+    <summary>Settings</summary>
+    <label class="row">Listening <input type="checkbox" id="enabled"></label>
+    <label class="stack">Wake word <input type="text" id="wakeWord" maxlength="40"></label>
+    <label class="row">Chime on wake <input type="checkbox" id="chime"></label>
+    <label class="row">Cute wake greetings <input type="checkbox" id="greetings"></label>
+    <label class="stack">Momo mood <select id="persona"><option value="sweet">Sweet &amp; gentle</option><option value="playful">Playful &amp; bubbly</option><option value="calm">Calm &amp; soothing</option></select></label>
+    <label class="row">Confirm risky actions <input type="checkbox" id="confirmRisky"></label>
+    <label class="stack">Sleep after quiet (minutes) <input type="number" id="sleepMinutes" min="1" max="120"></label>
+    <label class="stack">Speech language <select id="lang"><option value="en-US">English (US)</option><option value="en-IN">English (India / South Asia)</option><option value="en-GB">English (UK)</option><option value="en-AU">English (Australia)</option><option value="hi-IN">Hindi</option><option value="ne-NP">Nepali</option><option value="bn-IN">Bengali</option><option value="ur-PK">Urdu</option><option value="ta-IN">Tamil</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="pt-BR">Portuguese</option><option value="ar-SA">Arabic</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="id-ID">Indonesian</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="zh-CN">Chinese</option></select></label>
+    <label class="stack">Quiet voice boost <select id="boost"><option value="off">Off (most stable)</option><option value="strong">Strong (experimental)</option></select></label>
+    <label class="stack">AI speed <select id="speed"><option value="fast">Fast</option><option value="careful">Careful (uses screenshots)</option></select></label>
+    <label class="stack">AI provider <select id="provider"><option value="auto">Auto (recommended)</option><option value="gemini">Gemini</option><option value="openrouter">OpenRouter</option><option value="anthropic">Anthropic</option></select></label>
+    <label class="stack">AI model <input type="text" id="model" placeholder="auto (picks best model)"></label>
+    <label class="stack">Your standing instructions for the AI <textarea id="instructions" rows="3" maxlength="500"></textarea></label>
+    <label class="stack">Daily AI request limit (0 = no limit here) <input type="number" id="dailyLimit" min="0" max="100000"></label>
+    <p class="dim" id="usage"></p>
+    <label class="stack">Gemini API key <input type="password" id="geminiKey" autocomplete="off" placeholder="AIza..."></label>
+    <label class="stack">OpenRouter / Anthropic API key <input type="password" id="apiKey" autocomplete="off" placeholder="sk-or-... or sk-ant-..."></label>
+    <label class="row">Voice replies <input type="checkbox" id="voiceReplies"></label>
+    <label class="stack">Voice engine <select id="voiceEngine"><option value="auto">Auto (Gemini neural when available, else system voice)</option><option value="gemini">Gemini 3.8 neural (streamed)</option><option value="system">System voice</option></select></label>
+    <label class="stack">Voice vibe <select id="voiceCharacter"><option value="soft-girl">Soft girl (warm & close)</option><option value="soft-boy">Soft boy (gentle & real)</option><option value="big-sister">Big sister (calm & caring)</option><option value="storyteller">Storyteller (slow & cozy)</option><option value="whisper">Whisper (soft & quiet)</option></select></label>
+    <label class="stack">Reply volume <input type="range" id="ttsVolume" min="0" max="100" step="5"></label>
+    <label class="stack">System voice <select id="voiceName"><option value="auto-female">Auto (best natural voice)</option></select></label>
+    <label class="stack">Macros (JSON: {"name":["command 1","command 2"]}) <textarea id="macros" rows="3" placeholder='{"morning":["open gmail","open calendar"]}'></textarea></label>
+    <div class="row" style="gap:8px">
+      <button id="saveMacros" type="button">Save macros</button>
+      <button id="stopSpeech" type="button" class="secondary">Stop speaking</button>
+      <button id="clearKey" type="button" class="secondary">Clear key</button>
+      <button id="clearHistory" type="button" class="secondary">Clear history</button>
+    </div>
+    <button id="setup" type="button">Microphone setup</button>
+  </details>
+  <details>
+    <summary>Timers, notes &amp; custom phrases</summary>
+    <div class="mini">
+      <input type="number" id="timerMin" min="1" max="1440" placeholder="Minutes" aria-label="Timer minutes">
+      <input type="text" id="timerLabel" placeholder="Label (optional)" aria-label="Timer label">
+      <button id="setTimer" type="button">Set</button>
+      <button id="clearTimers" type="button" class="secondary">Clear</button>
+    </div>
+    <small>ACTIVE TIMERS</small><ul id="timerList"></ul>
+    <div class="mini">
+      <input type="text" id="noteText" placeholder="Remember something…" aria-label="New note">
+      <button id="saveNote" type="button">Save</button>
+    </div>
+    <small>NOTES</small><ul id="noteList"></ul>
+    <label class="stack">Custom phrases (one per line: phrase = command or URL; use $1 to capture words) <textarea id="phrases" rows="3" placeholder='good morning = run macro morning&#10;wiki $1 = search $1 on Wikipedia'></textarea></label>
+    <button id="savePhrases" type="button">Save phrases</button>
+  </details>
+  <details>
+    <summary>Voice commands</summary>
+    <input type="search" id="filter" placeholder="Search commands" aria-label="Search commands">
+    <ul id="list"></ul>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
