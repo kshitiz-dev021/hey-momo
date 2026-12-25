@@ -1,17 +1,42 @@
 {
   "manifest_version": 3,
-  "name": "Momo",
+  "name": "Momo (Hey Momo)",
   "version": "2.5.0",
-  "description": "Cute hands-free voice-to-action assistant for Chrome.",
-  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
-  "minimum_chrome_version": "116",
-  "permissions": ["tabs", "offscreen", "storage", "activeTab", "scripting", "search", "sessions", "bookmarks", "tabGroups", "notifications", "clipboardWrite", "alarms"],
-  "host_permissions": ["<all_urls>"],
-  "commands": {
-    "push-to-talk": { "suggested_key": { "default": "Alt+Shift+K" }, "description": "Start or stop listening" },
-    "toggle-mute": { "suggested_key": { "default": "Alt+Shift+J" }, "description": "Mute or unmute Momo" }
+  "description": "Cute anime female voice assistant for Chrome. Say \"Hey Momo\" and ask her to open sites, search, click, type and work for you.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
   },
-  "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "Momo", "default_icon": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" } },
-  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_idle" }]
+  "permissions": ["offscreen", "storage", "tabs", "activeTab", "scripting", "search", "bookmarks", "sessions", "tabGroups", "notifications", "alarms"],
+  "host_permissions": ["https://openrouter.ai/*", "https://api.anthropic.com/*", "https://generativelanguage.googleapis.com/*", "https://translate.googleapis.com/*"],
+  "background": { "service_worker": "src/background/background.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://openrouter.ai https://api.anthropic.com https://generativelanguage.googleapis.com https://translate.googleapis.com; media-src 'self' blob: data:"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Momo",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["src/content/content.js"],
+    "css": ["src/content/content.css"],
+    "run_at": "document_idle"
+  }],
+  "commands": {
+    "hey-chrome-toggle": { "suggested_key": { "default": "Alt+Shift+K" }, "description": "Wake or sleep Momo" },
+    "hey-chrome-mute": { "suggested_key": { "default": "Alt+Shift+J" }, "description": "Mute or unmute Momo" }
+  },
+  "web_accessible_resources": [{
+    "resources": ["assets/icons/icon32.png", "assets/icons/icon48.png"],
+    "matches": ["<all_urls>"]
+  }]
 }

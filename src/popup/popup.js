@@ -191,7 +191,7 @@ $('saveMacros').onclick = async () => {
 };
 $('clearKey').onclick = async () => { await chrome.storage.local.set({ apiKey: '', geminiKey: '' }); $('apiKey').value=''; $('geminiKey').value=''; $('status').textContent = 'API keys cleared'; };
 $('clearHistory').onclick = async () => { await chrome.storage.session.set({ chat: [] }); refresh(); };
-$('setup').onclick = () => chrome.tabs.create({ url: 'onboarding.html' });
+$('setup').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('src/onboarding/onboarding.html') });
 $('setTimer').onclick = async () => {
   const min = Number($('timerMin').value);
   if (!Number.isFinite(min) || min <= 0) { $('desk').textContent = 'Enter a number of minutes first'; return; }

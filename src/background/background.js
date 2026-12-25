@@ -1,4 +1,4 @@
-importScripts('agent.js');
+importScripts('../lib/agent.js');
 const DEFAULTS = {
   speed: 'fast', provider: 'auto', model: 'auto', instructions: '', dailyLimit: 50,
   muted: false, sleepMinutes: 10, boost: 'off',
@@ -23,7 +23,7 @@ const sync = () => (syncing = syncing.then(async () => {
     if (tab) await chrome.tabs.remove(micTab).catch(() => {});
     await setDictating(false);
   } else if (!exists && !tab) {
-    await chrome.offscreen.createDocument({ url: 'offscreen.html', reasons: ['USER_MEDIA'], justification: 'Listen for voice commands' }).catch(async (e) => {
+    await chrome.offscreen.createDocument({ url: 'src/offscreen/offscreen.html', reasons: ['USER_MEDIA'], justification: 'Listen for voice commands' }).catch(async (e) => {
       // If another context created it first, just continue.
       if (!String(e?.message || e).includes('Only a single offscreen')) throw e;
     });
@@ -34,7 +34,7 @@ const sync = () => (syncing = syncing.then(async () => {
 }).catch(console.error));
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  if (reason === 'install') chrome.tabs.create({ url: 'onboarding.html' });
+  if (reason === 'install') chrome.tabs.create({ url: 'src/onboarding/onboarding.html' });
   sync();
 });
 chrome.runtime.onStartup.addListener(sync);
@@ -44,10 +44,10 @@ chrome.storage.onChanged.addListener((_, area) => { if (area === 'local') sync()
 async function fallback(fromTab) {
   if (fromTab) {
     await chrome.storage.local.set({ micGranted: false });
-    return chrome.tabs.create({ url: 'onboarding.html' });
+    return chrome.tabs.create({ url: 'src/onboarding/onboarding.html' });
   }
   if (await chrome.offscreen.hasDocument()) await chrome.offscreen.closeDocument();
-  const tab = await chrome.tabs.create({ url: 'offscreen.html', pinned: true, active: false });
+  const tab = await chrome.tabs.create({ url: 'src/offscreen/offscreen.html', pinned: true, active: false });
   await chrome.storage.session.set({ micTab: tab.id });
 }
 
@@ -63,8 +63,8 @@ async function toPage(msg, tabId) {
     return await chrome.tabs.sendMessage(id, msg);
   } catch {
     try { // tabs opened before install have no content script yet
-      await chrome.scripting.insertCSS({ target: { tabId: id }, files: ['content.css'] });
-      await chrome.scripting.executeScript({ target: { tabId: id }, files: ['content.js'] });
+      await chrome.scripting.insertCSS({ target: { tabId: id }, files: ['src/content/content.css'] });
+      await chrome.scripting.executeScript({ target: { tabId: id }, files: ['src/content/content.js'] });
       return await chrome.tabs.sendMessage(id, msg);
     } catch {
       return { ok: false, error: 'Chrome blocks extensions on this page' };
@@ -475,7 +475,7 @@ chrome.alarms.onAlarm.addListener(async a => {
   if (!t) return;
   await chrome.storage.local.set({ timers: timers.filter(x => x.id !== id) });
   const msg = `✓ ${t.label ? t.label + ': ' : ''}Timer is up!`;
-  chrome.notifications.create('momo-timer-' + id, { type: 'basic', iconUrl: chrome.runtime.getURL('icon128.png'), title: 'Momo ⏰', message: msg.replace(/^✓\s*/, '') });
+  chrome.notifications.create('momo-timer-' + id, { type: 'basic', iconUrl: chrome.runtime.getURL('assets/icons/icon128.png'), title: 'Momo ⏰', message: msg.replace(/^✓\s*/, '') });
   hud(msg, 'done');
 });
 chrome.notifications.onClicked.addListener(id => { if (id.startsWith('momo-timer-')) chrome.notifications.clear(id); });

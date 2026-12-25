@@ -98,7 +98,7 @@ The popup's **Quiet voice boost** raises soft speech before Chrome hears it (Chr
 - Needs internet and Google Chrome. Audio is sent to Google for transcription.
 
 ## Troubleshooting
-Check errors under `chrome://extensions` > Hey Momo > **Inspect views** (service worker, offscreen.html).
+Check errors under `chrome://extensions` > Hey Momo > **Inspect views** (service worker, `src/offscreen/offscreen.html`).
 
 
 ## Research mode (v2.2)

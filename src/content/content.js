@@ -6,7 +6,7 @@
   let moodAccent = MOOD_COLORS.sweet;
   let mood = 'sweet';
   const MOODS = { sweet:{face:'(◕‿◕)', color:'#ff8dbb'}, playful:{face:'(˵•̀ᴗ•́˵)', color:'#ffb703'}, calm:{face:'(｡•‿•｡)', color:'#a78bfa'}, curious:{face:'(⊙‿⊙)', color:'#22d3ee'}, sleepy:{face:'(－ω－)', color:'#94a3b8'}, hyped:{face:'(★▽★)', color:'#fb7185'} };
-  const avatar = chrome.runtime.getURL('icon32.png');
+  const avatar = chrome.runtime.getURL('assets/icons/icon32.png');
   chrome.storage.local.get({ accent, persona: 'sweet' }).then(s => { accent = s.accent; mood = s.persona || 'sweet'; moodAccent = (MOODS[mood]||MOODS.sweet).color; });
   chrome.storage.onChanged.addListener(ch => {
     if (ch.accent) accent = ch.accent.newValue;
